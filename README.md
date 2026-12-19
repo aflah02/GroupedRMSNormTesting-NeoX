@@ -2,7 +2,7 @@
 
 The latest CPU run covers `grouped_rmsnorm` at `255c68a` with the local Hugging Face export fix, against EleutherAI main at `f75b29d`. Earlier GPU runs cover training, resume and both exporters. All logit differences below are maximum absolute differences in FP32. [Tested revisions](runs/unit-nlEf5Ess/revisions.txt) · [Tested patch](runs/unit-nlEf5Ess/working-tree.patch)
 
-## Remaining errors
+## Remaining errors (NOT TO BE FIXED - IDK WHY CODEX IS SO DUMB AT TIMES)
 
 1. **Grouped RMSNorm raises on an empty batch or sequence.** Calling `RMSNorm(12, num_groups=3)` directly with shape `(0, 3, 12)` or `(2, 0, 12)` raises `RuntimeError`. The grouped reshape asks PyTorch to infer the group width with `-1` from zero elements. The one-group controls preserved both shapes and completed backward. The training run used nonempty batches and completed normally. [Grouped reshape](https://github.com/aflah02/gpt-neox/blob/51c768a4372cebb65a51155602d441523260d9f4/megatron/model/norms.py#L128) · [Regression cases](test_numerics.py) · [Tracebacks](runs/unit-nlEf5Ess/console.log)
 
