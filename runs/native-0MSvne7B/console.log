@@ -1,0 +1,55 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs ['NVIDIA H100 PCIe']
+[2026-12-19 20:42:18,556] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 20:42:28,897] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:42:28,897] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W socket.cpp:697] [c10d] The IPv6 network addresses of (c0c336de6356, 49959) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).

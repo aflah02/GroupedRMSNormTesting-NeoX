@@ -1,0 +1,70 @@
+{
+  "sequential": {
+    "4": {
+      "omitted_llama": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face llama does not support grouped RMSNorm."
+      },
+      "omitted_mistral": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face mistral does not support grouped RMSNorm."
+      },
+      "explicit_one_llama": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face llama does not support grouped RMSNorm."
+      },
+      "explicit_one_mistral": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face mistral does not support grouped RMSNorm."
+      }
+    },
+    "1": {
+      "omitted_llama": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "omitted_mistral": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "legacy_llama": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "legacy_mistral": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      }
+    }
+  },
+  "pipeline": {
+    "4": {
+      "omitted_llama": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face llama does not support grouped RMSNorm."
+      },
+      "omitted_mistral": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face mistral does not support grouped RMSNorm."
+      },
+      "explicit_one_llama": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face llama does not support grouped RMSNorm."
+      },
+      "explicit_one_mistral": {
+        "error": "The checkpoint specifies rmsnorm_num_groups=4. Hugging Face mistral does not support grouped RMSNorm."
+      }
+    },
+    "1": {
+      "omitted_llama": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "omitted_mistral": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "legacy_llama": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      },
+      "legacy_mistral": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 1.4901161193847656e-07
+      }
+    }
+  }
+}

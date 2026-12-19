@@ -1,0 +1,87 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs ['NVIDIA H100 PCIe']
+[2026-12-19 20:46:25,160] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+[2026-12-19 20:46:33,211] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:46:33,211] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+> initializing model parallel with size 1
+MPU DP: [0]
+MPU PP: [0]
+MPU MP: [0]
+[2026-12-19 20:46:33,215] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 2735 and data parallel seed: 17
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:46:33,218] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=6
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelMambaResidualLayerPipe
+     3: _post_transformer_block
+     4: NormPipe
+     5: ParallelLinearPipe
+  loss: _pipeline_loss
+Traceback (most recent call last):
+  File "/checkout/logs/grouped_rmsnorm_testing/mamba.py", line 87, in <module>
+    result = exercise(topology)
+  File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/checkout/logs/grouped_rmsnorm_testing/mamba.py", line 49, in exercise
+    native_logits = module(batch())
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/tmp.52XMrIwZC9/megatron/model/utils.py", line 221, in forward
+    x = func(forward_input)
+  File "/tmp/tmp.52XMrIwZC9/megatron/model/utils.py", line 212, in exec_func
+    inputs = layer(inputs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/tmp.52XMrIwZC9/megatron/model/mamba/mamba.py", line 413, in forward
+    return super().forward(hidden_states, attention_mask), attention_mask
+  File "/tmp/tmp.52XMrIwZC9/megatron/model/mamba/mamba.py", line 399, in forward
+    hidden_states = self.mixer(self.norm(x))
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/tmp.52XMrIwZC9/megatron/model/mamba/mamba.py", line 253, in forward
+    assert self.training, "Mamba in NeoX does not support inference!"
+AssertionError: Mamba in NeoX does not support inference!
+[2026-12-19 20:46:35,269] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 84) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/checkout/logs/grouped_rmsnorm_testing/mamba.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_20:46:35
+  host      : dad0a4add269
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 84)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

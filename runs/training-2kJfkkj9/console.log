@@ -1,0 +1,8 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs ['NVIDIA H100 PCIe', 'NVIDIA H100 PCIe']
+Starting train
+Starting resume
+{'losses': [10.86703, 10.82304, 10.33349], 'resumed_loss': 10.33349, 'max_resume_scale_delta': 0.0, 'max_updates': {'layer_02-model_00-model_states.pt/input_layernorm.scale': 0.0234375, 'layer_02-model_00-model_states.pt/post_attention_layernorm.scale': 0.0234375, 'layer_02-model_01-model_states.pt/input_layernorm.scale': 0.0234375, 'layer_02-model_01-model_states.pt/post_attention_layernorm.scale': 0.0234375, 'layer_03-model_00-model_states.pt/input_layernorm.scale': 0.0234375, 'layer_03-model_00-model_states.pt/post_attention_layernorm.scale': 0.0234375, 'layer_03-model_01-model_states.pt/input_layernorm.scale': 0.0234375, 'layer_03-model_01-model_states.pt/post_attention_layernorm.scale': 0.0234375, 'layer_05-model_00-model_states.pt/norm.scale': 0.0234375, 'layer_05-model_01-model_states.pt/norm.scale': 0.0234375}}

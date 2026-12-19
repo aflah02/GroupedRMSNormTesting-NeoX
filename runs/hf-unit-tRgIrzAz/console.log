@@ -1,0 +1,56 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs []
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/tmp/tmp.qNA8dZ4jzB/.hypothesis/examples')
+rootdir: /tmp/tmp.qNA8dZ4jzB/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 29 items
+Running 29 items in this shard: unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype1], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype1], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype1], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides0-at least 1], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides1-divisible by `rmsnorm_num_groups`], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides2-requires `norm='rmsnorm'`], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides3-rmsnorm_fusion], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides4-te_layernorm_mlp], unit/test_grouped_rmsnorm.py::test_hf_export_rejects_grouped_rmsnorm, unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm-num-groups], unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm_num_groups], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_model_groups_only_layer_and_final_norms, unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1], unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2]
+
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0] PASSED [  3%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype1] PASSED [  6%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype0] PASSED [ 10%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype1] PASSED [ 13%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype0] PASSED [ 17%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype1] PASSED [ 20%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides0-at least 1] PASSED [ 24%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides1-divisible by `rmsnorm_num_groups`] PASSED [ 27%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides2-requires `norm='rmsnorm'`] PASSED [ 31%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides3-rmsnorm_fusion] PASSED [ 34%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides4-te_layernorm_mlp] PASSED [ 37%]
+tests/unit/test_grouped_rmsnorm.py::test_hf_export_rejects_grouped_rmsnorm PASSED [ 41%]
+tests/unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm-num-groups] PASSED [ 44%]
+tests/unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm_num_groups] PASSED [ 48%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-sequential] PASSED [ 51%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-pipeline] PASSED [ 55%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-sequential] PASSED [ 58%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-pipeline] PASSED [ 62%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-sequential] PASSED [ 65%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-pipeline] PASSED [ 68%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-sequential] PASSED [ 72%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-pipeline] PASSED [ 75%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-sequential] PASSED [ 79%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-pipeline] PASSED [ 82%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-sequential] PASSED [ 86%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-pipeline] PASSED [ 89%]
+tests/unit/test_grouped_rmsnorm.py::test_model_groups_only_layer_and_final_norms PASSED [ 93%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1] PASSED [ 96%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2] PASSED [100%]
+
+=============================== warnings summary ===============================
+unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0]
+  /tmp/tmp.qNA8dZ4jzB/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0]
+  /tmp/tmp.qNA8dZ4jzB/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------------------- generated xml file: /results/pytest.xml --------------------
+======================= 29 passed, 2 warnings in 41.40s ========================

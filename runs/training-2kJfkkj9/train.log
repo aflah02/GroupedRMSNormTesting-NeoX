@@ -1,0 +1,792 @@
+[2026-12-19 20:40:40,181] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+NeoXArgs.from_ymls() ['/results/train.yml']
+INFO:root:NeoXArgs.calculate_derived() Total number of GPUs determined to be: 2
+-------------------- arguments --------------------
+  attention_config ................ ['flash', 'flash']..........updated
+  batch_size ...................... 2...........................updated
+  bf16 ............................ {'enabled': True}...........updated
+  checkpoint_activations .......... True........................updated
+  config_files .................... {'train.yml': 'attention_config:\n- - - flash\n  - all\nattention_dropout: 0.0\nbf16:\n  enabled: true\ncheckpoint_activations: true\ncheckpoint_num_layers: 1\ndata_impl: mmap\ndata_path: data/wiki\ndata_types:\n  grad_accum_dtype: fp32\ndataset_impl: gpt2\neval_iters: 0\nextra_save_iters:\n- 0\n- 2\n- 3\nfp32_allreduce: true\nglobal_num_gpus: 2\ngradient_accumulation_steps: 2\ngradient_clipping: 1.0\nhidden_dropout: 0.0\nhidden_size: 128\nlog_interval: 1\nlr_decay_iters: 3\nlr_decay_style: constant\nmax_position_embeddings: 64\nmerge_file: data/gpt2-merges.txt\nmodel_parallel_size: 2\nnorm: rmsnorm\nnum_attention_heads: 4\nnum_gpus: 2\nnum_kv_heads: 2\nnum_layers: 2\nnum_workers: 0\noptimizer:\n  params:\n    lr: 0.007\n  type: Adam\npartition_activations: false\npipe_parallel_size: 1\npos_emb: rotary\nprecision: bfloat16\nqk_norm_separate: true\nrmsnorm_fusion: false\nrmsnorm_num_groups: 4\nrotary_pct: 1.0\nsave: checkpoints/full\nseed: 1234\nseq_length: 64\nsequence_parallel: true\nsplit: 90,5,5\ntokenizer_type: GPT2BPETokenizer\ntrain_iters: 3\ntrain_micro_batch_size_per_gpu: 2\nuse_qk_norm: true\nuse_v_norm: true\nuse_wandb: false\nvocab_file: data/gpt2-vocab.json\nwarmup: 0.0\nweight_decay: 0.1\n'}updated
+  data_impl ....................... mmap........................updated
+  data_path ....................... data/wiki...................updated
+  data_types ...................... {'grad_accum_dtype': 'fp32'}updated
+  embedding_dropout ............... 0.0.........................updated
+  eval_iters ...................... 0...........................updated
+  extra_save_iters ................ [0, 2, 3]...................updated
+  fp32_allreduce .................. True........................updated
+  global_num_gpus ................. 2...........................updated
+  gradient_accumulation_steps ..... 2...........................updated
+  gradient_clipping ............... 1.0.........................updated
+  hidden_size ..................... 128.........................updated
+  is_pipe_parallel ................ True........................updated
+  log_interval .................... 1...........................updated
+  lr .............................. 0.007.......................updated
+  lr_decay_iters .................. 3...........................updated
+  lr_decay_style .................. constant....................updated
+  max_position_embeddings ......... 64..........................updated
+  merge_file ...................... data/gpt2-merges.txt........updated
+  model_parallel_size ............. 2...........................updated
+  norm ............................ rmsnorm.....................updated
+  num_attention_heads ............. 4...........................updated
+  num_gpus ........................ 2...........................updated
+  num_kv_heads .................... 2...........................updated
+  num_layers ...................... 2...........................updated
+  num_workers ..................... 0...........................updated
+  optimizer ....................... {'params': {'lr': 0.007}, 'type': 'Adam'}updated
+  optimizer_type .................. Adam........................updated
+  pipe_parallel_size .............. 1...........................updated
+  pos_emb ......................... rotary......................updated
+  precision ....................... bfloat16....................updated
+  qk_norm_separate ................ True........................updated
+  rmsnorm_num_groups .............. 4...........................updated
+  save ............................ checkpoints/full............updated
+  seq_length ...................... 64..........................updated
+  sequence_parallel ............... True........................updated
+  split ........................... 90,5,5......................updated
+  text_gen_type ................... unconditional...............updated
+  train_batch_size ................ 4...........................updated
+  train_iters ..................... 3...........................updated
+  train_micro_batch_size_per_gpu .. 2...........................updated
+  use_qk_norm ..................... True........................updated
+  use_v_norm ...................... True........................updated
+  use_wandb ....................... False.......................updated
+  user_script ..................... train.py....................updated
+  vocab_file ...................... data/gpt2-vocab.json........updated
+  warmup .......................... 0.0.........................updated
+  weight_decay_exclude ............ ['norms', 'biases'].........updated
+  zero_optimization ............... {'stage': 0, 'allgather_partitions': True, 'reduce_scatter': True, 'allgather_bucket_size': 500000000, 'overlap_comm': False, 'reduce_bucket_size': 500000000, 'contiguous_gradients': False}updated
+  zero_stage ...................... 0...........................updated
+  account ......................... None........................default
+  activation ...................... gelu........................default
+  activation_checkpointing ........ None........................default
+  adlr_autoresume ................. False.......................default
+  adlr_autoresume_interval ........ 1000........................default
+  allow_chopped ................... True........................default
+  amp ............................. None........................default
+  apply_query_key_layer_scaling ... False.......................default
+  attention_dropout ............... 0.0.........................default
+  attention_softmax_in_fp32 ....... False.......................default
+  attn_softmax_clipping ........... False.......................default
+  attn_softmax_clipping_gamma ..... -0.03.......................default
+  attn_softmax_clipping_zeta ...... 1.03........................default
+  autotuning ...................... None........................default
+  autotuning_run .................. None........................default
+  bias_dropout_fusion ............. False.......................default
+  bias_gelu_fusion ................ False.......................default
+  char_level_ppl .................. False.......................default
+  checkpoint ...................... None........................default
+  checkpoint_factor ............... None........................default
+  checkpoint_in_cpu ............... False.......................default
+  checkpoint_num_layers ........... 1...........................default
+  checkpoint_scale ................ linear......................default
+  checkpoint_validation_with_forward_pass  False................default
+  comet_experiment ................ None........................default
+  comet_experiment_name ........... None........................default
+  comet_others .................... None........................default
+  comet_project ................... None........................default
+  comet_tags ...................... None........................default
+  comet_workspace ................. None........................default
+  comment ......................... None........................default
+  comms_logger .................... None........................default
+  communication_data_type ......... None........................default
+  completep_alpha ................. 1.0.........................default
+  compression_training ............ None........................default
+  contiguous_checkpointing ........ False.......................default
+  coord_check ..................... False.......................default
+  cross_entropy_fusion ............ False.......................default
+  csv_monitor ..................... None........................default
+  curriculum_learning ............. None........................default
+  curriculum_seqlen ............... 0...........................default
+  data_efficiency ................. None........................default
+  dataset_impl .................... gpt2........................default
+  deepscale_config ................ None........................default
+  deepspeed ....................... True........................default
+  deepspeed_activation_checkpointing  True......................default
+  deepspeed_extra_args ............ None........................default
+  deepspeed_mpi ................... False.......................default
+  deepspeed_slurm ................. False.......................default
+  dim_att ......................... None........................default
+  distributed_backend ............. nccl........................default
+  do_test ......................... None........................default
+  do_train ........................ None........................default
+  do_valid ........................ None........................default
+  dpo_beta ........................ 0.1.........................default
+  dpo_fp32 ........................ True........................default
+  dpo_reference_free .............. False.......................default
+  dump_state ...................... False.......................default
+  elasticity ...................... None........................default
+  eod_mask_loss ................... False.......................default
+  eval_interval ................... 1000........................default
+  eval_loss_logging ............... blended.....................default
+  eval_results_prefix ............. ............................default
+  eval_tasks ...................... None........................default
+  eval_tasks_limit ................ None........................default
+  exclude ......................... None........................default
+  exit_interval ................... None........................default
+  expansion_factor ................ None........................default
+  extra_eval_iters ................ None........................default
+  ffn_dim ......................... None........................default
+  finetune ........................ False.......................default
+  flops_profiler .................. None........................default
+  force_multi ..................... False.......................default
+  fp16 ............................ None........................default
+  fp16_lm_cross_entropy ........... False.......................default
+  fp32_reinforce .................. True........................default
+  fused_kernels_build_path ........ None........................default
+  gegelu_limit .................... None........................default
+  git_hash ........................ 2a9fd4d.....................default
+  gmlp_attn_dim ................... 64..........................default
+  gpt_j_residual .................. False.......................default
+  gpt_j_tied ...................... False.......................default
+  gradient_noise_scale_cpu_offload  False.......................default
+  gradient_noise_scale_n_batches .. 5...........................default
+  gradient_predivide_factor ....... 1.0.........................default
+  head_size ....................... None........................default
+  hidden_dropout .................. 0.0.........................default
+  hostfile ........................ None........................default
+  include ......................... None........................default
+  init_method ..................... normal......................default
+  init_method_std ................. 0.02........................default
+  init_truncation ................. None........................default
+  inter_document_attention_masking  False.......................default
+  intermediate_size ............... None........................default
+  iteration ....................... None........................default
+  keep_last_n_checkpoints ......... None........................default
+  kl_div_beta ..................... 0.1.........................default
+  kl_impl ......................... mse.........................default
+  kto_beta ........................ 0.1.........................default
+  kto_desirable_weight ............ 1.0.........................default
+  kto_fp32 ........................ True........................default
+  kto_undesirable_weight .......... 1.0.........................default
+  launcher ........................ pdsh........................default
+  layernorm_epsilon ............... 1e-05.......................default
+  layernorm_fusion ................ False.......................default
+  lazy_mpu_init ................... False.......................default
+  load ............................ None........................default
+  local_rank ...................... None........................default
+  log_dir ......................... None........................default
+  log_grad_norm ................... False.......................default
+  log_grad_pct_zeros .............. False.......................default
+  log_gradient_noise_scale ........ False.......................default
+  log_optimizer_states ............ False.......................default
+  log_param_norm .................. False.......................default
+  lr_decay_fraction ............... None........................default
+  make_vocab_size_divisible_by .... 128.........................default
+  mamba_causal_conv_fusion ........ False.......................default
+  mamba_inner_func_fusion ......... False.......................default
+  mamba_selective_fp32_params ..... True........................default
+  mamba_selective_scan_fusion ..... False.......................default
+  mamba_use_bias_in_conv .......... True........................default
+  mamba_use_bias_in_linears ....... False.......................default
+  master_addr ..................... None........................default
+  master_port ..................... 29500.......................default
+  maximum_tokens .................. 64..........................default
+  memory_profiling ................ False.......................default
+  memory_profiling_path ........... None........................default
+  min_lr .......................... 0.0.........................default
+  mlp_multiple_of ................. 1...........................default
+  mmap_warmup ..................... False.......................default
+  moe_expert_interval ............. 1...........................default
+  moe_jitter_eps .................. None........................default
+  moe_layer_indices ............... None........................default
+  moe_num_experts ................. 1...........................default
+  moe_router_type ................. sinkhorn....................default
+  moe_top_k ....................... 1...........................default
+  mup_attn_temp ................... 1.0.........................default
+  mup_base_hidden_size ............ None........................default
+  mup_base_num_layers ............. None........................default
+  mup_embedding_mult .............. 1.0.........................default
+  mup_independent_weight_decay .... False.......................default
+  mup_output_temp ................. 1.0.........................default
+  mup_rp_embedding_mult ........... 1.0.........................default
+  neg_test_data_paths ............. None........................default
+  neg_test_label_data_paths ....... None........................default
+  neg_train_data_paths ............ None........................default
+  neg_train_label_data_paths ...... None........................default
+  neg_valid_data_paths ............ None........................default
+  neg_valid_label_data_paths ...... None........................default
+  no_load_optim ................... False.......................default
+  no_load_rng ..................... False.......................default
+  no_save_optim ................... False.......................default
+  no_save_rng ..................... False.......................default
+  no_ssh_check .................... False.......................default
+  no_weight_tying ................. False.......................default
+  num_nodes ....................... -1..........................default
+  num_samples ..................... 1...........................default
+  num_unique_layers ............... None........................default
+  online_dataserver_ips ........... localhost...................default
+  online_dataserver_ports ......... 10000.......................default
+  onnx_safe ....................... False.......................default
+  opt_pos_emb_offset .............. 0...........................default
+  output_layer_init_method ........ scaled_normal...............default
+  output_layer_parallelism ........ column......................default
+  override_lr_scheduler ........... False.......................default
+  pack_impl ....................... packed......................default
+  padded_vocab_size ............... None........................default
+  param_sharing_style ............. grouped.....................default
+  parameterization ................ sp..........................default
+  partition_activations ........... False.......................default
+  peak_theoretical_tflops ......... None........................default
+  pipe_partition_method ........... type:transformer|mlp........default
+  pos_test_data_paths ............. None........................default
+  pos_test_label_data_paths ....... None........................default
+  pos_train_data_paths ............ None........................default
+  pos_train_label_data_paths ...... None........................default
+  pos_valid_data_paths ............ None........................default
+  pos_valid_label_data_paths ...... None........................default
+  precompute_model_name ........... None........................default
+  prescale_gradients .............. False.......................default
+  preserve_data_order ............. False.......................default
+  profile ......................... False.......................default
+  profile_backward ................ False.......................default
+  profile_step_start .............. 10..........................default
+  profile_step_stop ............... 12..........................default
+  prompt_end ...................... 
+...........................default
+  qk_norm ......................... None........................default
+  qk_norm_across_tp ............... False.......................default
+  qk_norm_type .................... per_head....................default
+  quiet ........................... False.......................default
+  rank ............................ None........................default
+  recompute ....................... False.......................default
+  reinforce_leave_one_out ......... False.......................default
+  residual_branch_multiplier ...... 1.0.........................default
+  residual_stream_multiplier ...... 1.0.........................default
+  return_logits ................... False.......................default
+  rms_norm_epsilon ................ 1e-08.......................default
+  rmsnorm_fusion .................. False.......................default
+  rope_fusion ..................... False.......................default
+  rope_scaling .................... None........................default
+  rotary_emb_base ................. 10000.......................default
+  rotary_pct ...................... 1.0.........................default
+  rotary_proportional ............. False.......................default
+  rotary_save_freqs_buffer ........ False.......................default
+  rpe_max_distance ................ 128.........................default
+  rpe_num_buckets ................. 32..........................default
+  s3_chunk_size ................... 104857600...................default
+  s3_path ......................... None........................default
+  sample_input_file ............... None........................default
+  sample_output_file .............. samples.txt.................default
+  scaled_masked_softmax_fusion .... False.......................default
+  scaled_upper_triang_masked_softmax_fusion  False..............default
+  scalenorm_epsilon ............... 1e-08.......................default
+  scheduler ....................... None........................default
+  seed ............................ 1234........................default
+  serve_model_weights ............. False.......................default
+  sliding_window_width ............ None........................default
+  soft_prompt_tuning .............. None........................default
+  sparse_gradients ................ False.......................default
+  steps_per_print ................. 10..........................default
+  synchronize_each_layer .......... False.......................default
+  te_columnparallel ............... False.......................default
+  te_fp8_amax_compute_algo ........ most_recent.................default
+  te_fp8_amax_history_len ......... 1...........................default
+  te_fp8_format ................... hybrid......................default
+  te_fp8_margin ................... 0...........................default
+  te_fp8_mha ...................... False.......................default
+  te_fp8_wgrad .................... True........................default
+  te_layernorm_mlp ................ False.......................default
+  te_mha .......................... False.......................default
+  te_rowparallel .................. False.......................default
+  temperature ..................... 0.0.........................default
+  tensorboard ..................... None........................default
+  tensorboard_dir ................. None........................default
+  test_data_names ................. None........................default
+  test_data_paths ................. None........................default
+  test_data_weights ............... None........................default
+  test_label_data_paths ........... None........................default
+  test_reward_data_paths .......... None........................default
+  tokenizer_eod_token ............. None........................default
+  tokenizer_type .................. GPT2BPETokenizer............default
+  top_k ........................... 0...........................default
+  top_p ........................... 0.0.........................default
+  train_data_paths ................ None........................default
+  train_data_weights .............. None........................default
+  train_epochs .................... None........................default
+  train_impl ...................... normal......................default
+  train_label_data_paths .......... None........................default
+  train_reward_data_paths ......... None........................default
+  use_bias_in_attn_linear ......... all.........................default
+  use_bias_in_mlp ................. True........................default
+  use_bias_in_norms ............... True........................default
+  use_bias_in_output_layer ........ False.......................default
+  use_bnb_optimizer ............... False.......................default
+  use_checkpoint_lr_scheduler ..... False.......................default
+  use_comet ....................... None........................default
+  use_cpu_initialization .......... False.......................default
+  use_flashattn_swiglu ............ False.......................default
+  use_shared_fs ................... True........................default
+  v_norm .......................... None........................default
+  v_norm_across_tp ................ False.......................default
+  v_norm_type ..................... per_head....................default
+  valid_data_names ................ None........................default
+  valid_data_paths ................ None........................default
+  valid_data_weights .............. None........................default
+  valid_label_data_paths .......... None........................default
+  valid_reward_data_paths ......... None........................default
+  wall_clock_breakdown ............ False.......................default
+  wandb ........................... None........................default
+  wandb_group ..................... None........................default
+  wandb_host ...................... https://api.wandb.ai........default
+  wandb_init_all_ranks ............ False.......................default
+  wandb_project ................... neox........................default
+  wandb_run_name .................. None........................default
+  wandb_team ...................... None........................default
+  weight_by_num_documents ......... False.......................default
+  weight_decay .................... 0.1.........................default
+  weight_server_port .............. 6000........................default
+  weighted_sampler_alpha .......... 1.0.........................default
+  world_size ...................... None........................default
+  wsd_decay_ratio ................. 0.1.........................default
+  z_loss .......................... 0.0.........................default
+---------------- end of arguments ----------------
+NeoXArgs.configure_distributed_args() using world size: 1 and model-parallel size: 2 
+[2026-12-19 20:40:50,642] [WARNING] [runner.py:229:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+[2026-12-19 20:40:50,643] [INFO] [runner.py:623:main] cmd = /usr/bin/python -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMCwgMV19 --master_addr=127.0.0.1 --master_port=29500 --enable_each_rank_log=None train.py --deepspeed_config eyJ0cmFpbl9iYXRjaF9zaXplIjogNCwgInRyYWluX21pY3JvX2JhdGNoX3NpemVfcGVyX2dwdSI6IDIsICJncmFkaWVudF9hY2N1bXVsYXRpb25fc3RlcHMiOiAyLCAib3B0aW1pemVyIjogeyJwYXJhbXMiOiB7ImxyIjogMC4wMDd9LCAidHlwZSI6ICJBZGFtIn0sICJmcDMyX2FsbHJlZHVjZSI6IHRydWUsICJiZjE2IjogeyJlbmFibGVkIjogdHJ1ZSwgImltbWVkaWF0ZV9ncmFkX3VwZGF0ZSI6IGZhbHNlfSwgImdyYWRpZW50X2NsaXBwaW5nIjogMS4wLCAiemVyb19vcHRpbWl6YXRpb24iOiB7InN0YWdlIjogMCwgImFsbGdhdGhlcl9wYXJ0aXRpb25zIjogdHJ1ZSwgInJlZHVjZV9zY2F0dGVyIjogdHJ1ZSwgImFsbGdhdGhlcl9idWNrZXRfc2l6ZSI6IDUwMDAwMDAwMCwgIm92ZXJsYXBfY29tbSI6IGZhbHNlLCAicmVkdWNlX2J1Y2tldF9zaXplIjogNTAwMDAwMDAwLCAiY29udGlndW91c19ncmFkaWVudHMiOiBmYWxzZX0sICJkYXRhX3R5cGVzIjogeyJncmFkX2FjY3VtX2R0eXBlIjogImZwMzIifX0= --megatron_config eJx9Vk2T2ygQ_SsqnSeOx85kd3XbrUrlmkNuqy0KSVhmjYAAssebmv--3Q3oy0lmqlzQ3UD34_VD30s9Dqy3oy-r4vBUlMFxqVnDQ3tmXv4nwPxhMg-ydWbhZFY4XJzW9o53UujAeNuOw6h4kEYzH4TNuxsb5AALHcy_l5Y7PngaKrTsd_v9b2942t3iweWfHR9KNJzs8cC4Uk50Y4uu4EYB9ub0_JHWC80bJbrkeVsm0ypprdQ9-J53e_DA8YalTChF2sEH3uPOGAEn9TycoThIMUiM8fOhMQnmWx4CVZLs86pmbC8iZPxe9ukPAbgKp7hlrRkGcJ248ostf76uNTrIfjSjZ7kwn9djtR0PnCFsEU6MibfAugwmYkhgWida6WPdgKAyPACK4EAqKH4XLl_XWXad0Dmf58PvKQgL13S5Z8E7nziCnst1MuEGXnxjSug-nMHwEYMG_sqs8YQpE0Mjug7uxme3Ng5xKd3gafg0DRkR1ZnR5vNGL9i3C0tL0iUkA_MC2RUWXMHw6yYaMsEk6EQTuLvjgXN1gPpJInH-Lk-K-zN64-AfGCnHOtHyOzD8rghiiAca6VAuvTJEQI9gvHE3jDZSfdkObMX4zNElJecGybdtOaFKk_c3eZFl9sjBKvQMA7do9Pwa0zuL9mKNBO68P41KlZFYUCI7SZWoQ52-uw-0wxaKqtbvCvwnFGpdwBBoX-s5sHPGmjFQsrXGBq0wLjVoRL7WcypA0yCv1If-B96Zk0DAWk_1VQVWlwwIRVVMQCQrtQMdvm0HaBxohhjmoeHihr0NYBNXruKdQQkwfQVAGCKYjIjAHn8O-HOs9Vqbcgm9Mg1slNW1wvBf6OPanyWLFKvWqQ3XyC56k1qz1sr0DCATDiogsNYUrDDZNWerIjO21j9pTOxLcArXCyJJghmxekdWvwuvuNx0QqFcAhIwiGlBTdhvVZF6GKaP6gHNHO0TTkshmQyZBGl6M-6S72hqI7rs-KrQsCiUS12D03j12GK1noR9zT8SVPBKK7bFAKBJLqAeEgswZCmtiiyktd5KUKZEFrLTGFeksx71jRCJRzDbhsQC5CBc2KaHwS6wrZ4Pxw84znob7w3mo9DtXEvOxVslYeM_9k8vTy-1DuYi9CREVfH5y9fDX18-fc1miKAPgJlIv_4goGta6HM-dtbgpeXGdddMeFxNy5sHrpF19683utZRRVMf3ITszyGyGk1wTfTKbRsXVRyEFF6lI4r36gtn_vBZivWsBEmDCTSUxQgbyuec7CTFm3Qxam6fddTcQPn5TbROB05tmHt_ejmWVTPx2qqxE_ROIbYed2skSJunh-rHYrt4BR_Yjq895v3Y1AktyFN1y1Dp2WqbefcHDq6fZLr8xafQUsXS3grAVMxxfUm4LIawhYNPMSct3Ux8vSy94xsJxszf_gfni88W
+[2026-12-19 20:40:52,385] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 20:40:59,513] [INFO] [launch.py:139:main] 0 NCCL_VERSION=2.19.stable.20231214+cuda12.3
+[2026-12-19 20:40:59,513] [INFO] [launch.py:146:main] WORLD INFO DICT: {'localhost': [0, 1]}
+[2026-12-19 20:40:59,513] [INFO] [launch.py:152:main] nnodes=1, num_local_procs=2, node_rank=0
+[2026-12-19 20:40:59,514] [INFO] [launch.py:163:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1]})
+[2026-12-19 20:40:59,514] [INFO] [launch.py:164:main] dist_world_size=2
+[2026-12-19 20:40:59,514] [INFO] [launch.py:168:main] Setting CUDA_VISIBLE_DEVICES=0,1
+[2026-12-19 20:40:59,518] [INFO] [launch.py:256:main] process 157 spawned with command: ['/usr/bin/python', '-u', 'train.py', '--local_rank=0', '--deepspeed_config', 'eyJ0cmFpbl9iYXRjaF9zaXplIjogNCwgInRyYWluX21pY3JvX2JhdGNoX3NpemVfcGVyX2dwdSI6IDIsICJncmFkaWVudF9hY2N1bXVsYXRpb25fc3RlcHMiOiAyLCAib3B0aW1pemVyIjogeyJwYXJhbXMiOiB7ImxyIjogMC4wMDd9LCAidHlwZSI6ICJBZGFtIn0sICJmcDMyX2FsbHJlZHVjZSI6IHRydWUsICJiZjE2IjogeyJlbmFibGVkIjogdHJ1ZSwgImltbWVkaWF0ZV9ncmFkX3VwZGF0ZSI6IGZhbHNlfSwgImdyYWRpZW50X2NsaXBwaW5nIjogMS4wLCAiemVyb19vcHRpbWl6YXRpb24iOiB7InN0YWdlIjogMCwgImFsbGdhdGhlcl9wYXJ0aXRpb25zIjogdHJ1ZSwgInJlZHVjZV9zY2F0dGVyIjogdHJ1ZSwgImFsbGdhdGhlcl9idWNrZXRfc2l6ZSI6IDUwMDAwMDAwMCwgIm92ZXJsYXBfY29tbSI6IGZhbHNlLCAicmVkdWNlX2J1Y2tldF9zaXplIjogNTAwMDAwMDAwLCAiY29udGlndW91c19ncmFkaWVudHMiOiBmYWxzZX0sICJkYXRhX3R5cGVzIjogeyJncmFkX2FjY3VtX2R0eXBlIjogImZwMzIifX0=', '--megatron_config', 'eJx9Vk2T2ygQ_SsqnSeOx85kd3XbrUrlmkNuqy0KSVhmjYAAssebmv--3Q3oy0lmqlzQ3UD34_VD30s9Dqy3oy-r4vBUlMFxqVnDQ3tmXv4nwPxhMg-ydWbhZFY4XJzW9o53UujAeNuOw6h4kEYzH4TNuxsb5AALHcy_l5Y7PngaKrTsd_v9b2942t3iweWfHR9KNJzs8cC4Uk50Y4uu4EYB9ub0_JHWC80bJbrkeVsm0ypprdQ9-J53e_DA8YalTChF2sEH3uPOGAEn9TycoThIMUiM8fOhMQnmWx4CVZLs86pmbC8iZPxe9ukPAbgKp7hlrRkGcJ248ostf76uNTrIfjSjZ7kwn9djtR0PnCFsEU6MibfAugwmYkhgWida6WPdgKAyPACK4EAqKH4XLl_XWXad0Dmf58PvKQgL13S5Z8E7nziCnst1MuEGXnxjSug-nMHwEYMG_sqs8YQpE0Mjug7uxme3Ng5xKd3gafg0DRkR1ZnR5vNGL9i3C0tL0iUkA_MC2RUWXMHw6yYaMsEk6EQTuLvjgXN1gPpJInH-Lk-K-zN64-AfGCnHOtHyOzD8rghiiAca6VAuvTJEQI9gvHE3jDZSfdkObMX4zNElJecGybdtOaFKk_c3eZFl9sjBKvQMA7do9Pwa0zuL9mKNBO68P41KlZFYUCI7SZWoQ52-uw-0wxaKqtbvCvwnFGpdwBBoX-s5sHPGmjFQsrXGBq0wLjVoRL7WcypA0yCv1If-B96Zk0DAWk_1VQVWlwwIRVVMQCQrtQMdvm0HaBxohhjmoeHihr0NYBNXruKdQQkwfQVAGCKYjIjAHn8O-HOs9Vqbcgm9Mg1slNW1wvBf6OPanyWLFKvWqQ3XyC56k1qz1sr0DCATDiogsNYUrDDZNWerIjO21j9pTOxLcArXCyJJghmxekdWvwuvuNx0QqFcAhIwiGlBTdhvVZF6GKaP6gHNHO0TTkshmQyZBGl6M-6S72hqI7rs-KrQsCiUS12D03j12GK1noR9zT8SVPBKK7bFAKBJLqAeEgswZCmtiiyktd5KUKZEFrLTGFeksx71jRCJRzDbhsQC5CBc2KaHwS6wrZ4Pxw84znob7w3mo9DtXEvOxVslYeM_9k8vTy-1DuYi9CREVfH5y9fDX18-fc1miKAPgJlIv_4goGta6HM-dtbgpeXGdddMeFxNy5sHrpF19683utZRRVMf3ITszyGyGk1wTfTKbRsXVRyEFF6lI4r36gtn_vBZivWsBEmDCTSUxQgbyuec7CTFm3Qxam6fddTcQPn5TbROB05tmHt_ejmWVTPx2qqxE_ROIbYed2skSJunh-rHYrt4BR_Yjq895v3Y1AktyFN1y1Dp2WqbefcHDq6fZLr8xafQUsXS3grAVMxxfUm4LIawhYNPMSct3Ux8vSy94xsJxszf_gfni88W']
+[2026-12-19 20:40:59,521] [INFO] [launch.py:256:main] process 158 spawned with command: ['/usr/bin/python', '-u', 'train.py', '--local_rank=1', '--deepspeed_config', 'eyJ0cmFpbl9iYXRjaF9zaXplIjogNCwgInRyYWluX21pY3JvX2JhdGNoX3NpemVfcGVyX2dwdSI6IDIsICJncmFkaWVudF9hY2N1bXVsYXRpb25fc3RlcHMiOiAyLCAib3B0aW1pemVyIjogeyJwYXJhbXMiOiB7ImxyIjogMC4wMDd9LCAidHlwZSI6ICJBZGFtIn0sICJmcDMyX2FsbHJlZHVjZSI6IHRydWUsICJiZjE2IjogeyJlbmFibGVkIjogdHJ1ZSwgImltbWVkaWF0ZV9ncmFkX3VwZGF0ZSI6IGZhbHNlfSwgImdyYWRpZW50X2NsaXBwaW5nIjogMS4wLCAiemVyb19vcHRpbWl6YXRpb24iOiB7InN0YWdlIjogMCwgImFsbGdhdGhlcl9wYXJ0aXRpb25zIjogdHJ1ZSwgInJlZHVjZV9zY2F0dGVyIjogdHJ1ZSwgImFsbGdhdGhlcl9idWNrZXRfc2l6ZSI6IDUwMDAwMDAwMCwgIm92ZXJsYXBfY29tbSI6IGZhbHNlLCAicmVkdWNlX2J1Y2tldF9zaXplIjogNTAwMDAwMDAwLCAiY29udGlndW91c19ncmFkaWVudHMiOiBmYWxzZX0sICJkYXRhX3R5cGVzIjogeyJncmFkX2FjY3VtX2R0eXBlIjogImZwMzIifX0=', '--megatron_config', 'eJx9Vk2T2ygQ_SsqnSeOx85kd3XbrUrlmkNuqy0KSVhmjYAAssebmv--3Q3oy0lmqlzQ3UD34_VD30s9Dqy3oy-r4vBUlMFxqVnDQ3tmXv4nwPxhMg-ydWbhZFY4XJzW9o53UujAeNuOw6h4kEYzH4TNuxsb5AALHcy_l5Y7PngaKrTsd_v9b2942t3iweWfHR9KNJzs8cC4Uk50Y4uu4EYB9ub0_JHWC80bJbrkeVsm0ypprdQ9-J53e_DA8YalTChF2sEH3uPOGAEn9TycoThIMUiM8fOhMQnmWx4CVZLs86pmbC8iZPxe9ukPAbgKp7hlrRkGcJ248ostf76uNTrIfjSjZ7kwn9djtR0PnCFsEU6MibfAugwmYkhgWida6WPdgKAyPACK4EAqKH4XLl_XWXad0Dmf58PvKQgL13S5Z8E7nziCnst1MuEGXnxjSug-nMHwEYMG_sqs8YQpE0Mjug7uxme3Ng5xKd3gafg0DRkR1ZnR5vNGL9i3C0tL0iUkA_MC2RUWXMHw6yYaMsEk6EQTuLvjgXN1gPpJInH-Lk-K-zN64-AfGCnHOtHyOzD8rghiiAca6VAuvTJEQI9gvHE3jDZSfdkObMX4zNElJecGybdtOaFKk_c3eZFl9sjBKvQMA7do9Pwa0zuL9mKNBO68P41KlZFYUCI7SZWoQ52-uw-0wxaKqtbvCvwnFGpdwBBoX-s5sHPGmjFQsrXGBq0wLjVoRL7WcypA0yCv1If-B96Zk0DAWk_1VQVWlwwIRVVMQCQrtQMdvm0HaBxohhjmoeHihr0NYBNXruKdQQkwfQVAGCKYjIjAHn8O-HOs9Vqbcgm9Mg1slNW1wvBf6OPanyWLFKvWqQ3XyC56k1qz1sr0DCATDiogsNYUrDDZNWerIjO21j9pTOxLcArXCyJJghmxekdWvwuvuNx0QqFcAhIwiGlBTdhvVZF6GKaP6gHNHO0TTkshmQyZBGl6M-6S72hqI7rs-KrQsCiUS12D03j12GK1noR9zT8SVPBKK7bFAKBJLqAeEgswZCmtiiyktd5KUKZEFrLTGFeksx71jRCJRzDbhsQC5CBc2KaHwS6wrZ4Pxw84znob7w3mo9DtXEvOxVslYeM_9k8vTy-1DuYi9CREVfH5y9fDX18-fc1miKAPgJlIv_4goGta6HM-dtbgpeXGdddMeFxNy5sHrpF19683utZRRVMf3ITszyGyGk1wTfTKbRsXVRyEFF6lI4r36gtn_vBZivWsBEmDCTSUxQgbyuec7CTFm3Qxam6fddTcQPn5TbROB05tmHt_ejmWVTPx2qqxE_ROIbYed2skSJunh-rHYrt4BR_Yjq895v3Y1AktyFN1y1Dp2WqbefcHDq6fZLr8xafQUsXS3grAVMxxfUm4LIawhYNPMSct3Ux8vSy94xsJxszf_gfni88W']
+[2026-12-19 20:41:01,171] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 20:41:01,201] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+NeoXArgs.configure_distributed_args() using world size: 2 and model-parallel size: 2 
+> building GPT2BPETokenizer tokenizer ...
+ > padded vocab (size: 50257) with 175 dummy tokens (new size: 50432)
+> initializing torch distributed ...
+[2026-12-19 20:41:10,018] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:41:10,018] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+[2026-12-19 20:41:10,200] [INFO] [comm.py:658:init_distributed] cdb=None
+/tmp/tmp.Gcia75uB8e/megatron/data/data_utils.py:841: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/tensor/python_tensor.cpp:83.)
+  flags = torch.cuda.LongTensor([0, 0, 0])
+> initializing model parallel with size 2
+MPU DP: [0]
+MPU DP: [1]
+MPU PP: [0]
+MPU PP: [1]
+MPU MP: [0, 1]
+[2026-12-19 20:41:10,226] [INFO] [checkpointing.py:1125:configure] Activation Checkpointing Information
+[2026-12-19 20:41:10,227] [INFO] [checkpointing.py:1126:configure] ----Partition Activations False, CPU CHECKPOINTING False
+[2026-12-19 20:41:10,227] [INFO] [checkpointing.py:1127:configure] ----contiguous Memory Checkpointing False with 2 total layers
+[2026-12-19 20:41:10,227] [INFO] [checkpointing.py:1128:configure] ----Synchronization False
+[2026-12-19 20:41:10,227] [INFO] [checkpointing.py:1129:configure] ----Profiling time in checkpointing False
+> setting random seeds to 1234 ...
+[2026-12-19 20:41:10,228] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3952 and data parallel seed: 1234
+make: Entering directory '/tmp/tmp.Gcia75uB8e/megatron/data'
+g++ -O3 -Wall -shared -std=c++11 -fPIC -fdiagnostics-color -I/usr/include/python3.10 -I/usr/local/lib/python3.10/dist-packages/pybind11/include helpers.cpp -o helpers.cpython-310-x86_64-linux-gnu.so
+make: Leaving directory '/tmp/tmp.Gcia75uB8e/megatron/data'
+> building train, validation, and test datasets ...
+    reading sizes...
+    reading pointers...
+    reading document index...
+    creating numpy buffer of mmap...
+    creating memory view of numpy buffer...
+ > dataset split:
+    train:
+     document indices in [0, 21391) total of 21391 documents
+    validation:
+     document indices in [21391, 22579) total of 1188 documents
+    test:
+     document indices in [22579, 23767) total of 1188 documents
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > elapsed time to build and save doc-idx mapping (seconds): 0.002776
+    using:
+     number of documents:       21391
+     number of epochs:          1
+     sequence length:           64
+     total number of samples:   33353
+ > elapsed time to build and save sample-idx mapping (seconds): 0.005884
+ > elapsed time to build and save shuffle-idx mapping (seconds): 0.002810
+/tmp/tmp.Gcia75uB8e/megatron/data/gpt2_dataset.py:410: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/tensor/python_tensor.cpp:83.)
+  counts = torch.cuda.LongTensor([1])
+ > loading doc-idx mapping from data/wiki_train_indexmap_12ns_64sl_1234s_packedpi_ac_doc_idx.npy
+ > loading sample-idx mapping from data/wiki_train_indexmap_12ns_64sl_1234s_packedpi_ac_sample_idx.npy
+ > loading shuffle-idx mapping from data/wiki_train_indexmap_12ns_64sl_1234s_packedpi_ac_shuffle_idx.npy
+    loaded indexed file in 0.005 seconds
+    total number of samples: 33354
+    total number of epochs: 1
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > elapsed time to build and save doc-idx mapping (seconds): 0.001886
+    using:
+     number of documents:       1188
+     number of epochs:          1
+     sequence length:           64
+     total number of samples:   1775
+ > elapsed time to build and save sample-idx mapping (seconds): 0.001835
+ > elapsed time to build and save shuffle-idx mapping (seconds): 0.001416
+ > loading doc-idx mapping from data/wiki_valid_indexmap_0ns_64sl_1234s_packedpi_ac_doc_idx.npy
+ > loading sample-idx mapping from data/wiki_valid_indexmap_0ns_64sl_1234s_packedpi_ac_sample_idx.npy
+ > loading shuffle-idx mapping from data/wiki_valid_indexmap_0ns_64sl_1234s_packedpi_ac_shuffle_idx.npy
+    loaded indexed file in 0.011 seconds
+    total number of samples: 1776
+    total number of epochs: 1
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > elapsed time to build and save doc-idx mapping (seconds): 0.001634
+    using:
+     number of documents:       1188
+     number of epochs:          1
+     sequence length:           64
+     total number of samples:   1915
+ > elapsed time to build and save sample-idx mapping (seconds): 0.002129
+ > elapsed time to build and save shuffle-idx mapping (seconds): 0.001356
+ > loading doc-idx mapping from data/wiki_test_indexmap_0ns_64sl_1234s_packedpi_ac_doc_idx.npy
+ > loading sample-idx mapping from data/wiki_test_indexmap_0ns_64sl_1234s_packedpi_ac_sample_idx.npy
+ > loading shuffle-idx mapping from data/wiki_test_indexmap_0ns_64sl_1234s_packedpi_ac_shuffle_idx.npy
+    loaded indexed file in 0.010 seconds
+    total number of samples: 1916
+    total number of epochs: 1
+building GPT2 model ...
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0, ProcessCoord(pipe=0, data=0, model=1): 1}
+[2026-12-19 20:41:16,489] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: EmbeddingPipe
+  loss: _pipeline_loss
+Configuring Optimizer type: Adam with params: {'lr': 0.007}
+> learning rate decay style: constant
+DeepSpeed is enabled.
+[2026-12-19 20:41:16,546] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:41:16,546] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:41:16,550] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:41:16,613] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:41:16,614] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:41:16,616] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:41:16,616] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = FusedAdam
+[2026-12-19 20:41:16,617] [INFO] [logging.py:107:log_dist] [Rank 0] Creating BF16 optimizer
+[2026-12-19 20:41:16,630] [INFO] [engine.py:146:__init__] is_pipe_partitioned= True is_grad_partitioned= True
+[2026-12-19 20:41:16,800] [INFO] [utils.py:781:see_memory_usage] begin bf16_optimizer
+[2026-12-19 20:41:16,800] [INFO] [utils.py:782:see_memory_usage] MA 0.01 GB         Max_MA 0.01 GB         CA 0.02 GB         Max_CA 0 GB 
+[2026-12-19 20:41:16,803] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:16,945] [INFO] [utils.py:781:see_memory_usage] before initializing group 0
+[2026-12-19 20:41:16,945] [INFO] [utils.py:782:see_memory_usage] MA 0.01 GB         Max_MA 0.01 GB         CA 0.02 GB         Max_CA 0 GB 
+[2026-12-19 20:41:16,949] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:17,095] [INFO] [utils.py:781:see_memory_usage] after initializing group 0
+[2026-12-19 20:41:17,096] [INFO] [utils.py:782:see_memory_usage] MA 0.03 GB         Max_MA 0.03 GB         CA 0.05 GB         Max_CA 0 GB 
+[2026-12-19 20:41:17,099] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:17,241] [INFO] [utils.py:781:see_memory_usage] before initializing group 1
+[2026-12-19 20:41:17,242] [INFO] [utils.py:782:see_memory_usage] MA 0.03 GB         Max_MA 0.03 GB         CA 0.05 GB         Max_CA 0 GB 
+[2026-12-19 20:41:17,244] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:17,387] [INFO] [utils.py:781:see_memory_usage] after initializing group 1
+[2026-12-19 20:41:17,387] [INFO] [utils.py:782:see_memory_usage] MA 0.03 GB         Max_MA 0.03 GB         CA 0.05 GB         Max_CA 0 GB 
+[2026-12-19 20:41:17,390] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:17,534] [INFO] [utils.py:781:see_memory_usage] end bf16_ optimizer
+[2026-12-19 20:41:17,534] [INFO] [utils.py:782:see_memory_usage] MA 0.03 GB         Max_MA 0.03 GB         CA 0.05 GB         Max_CA 0 GB 
+[2026-12-19 20:41:17,537] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 17.97 GB, percent = 1.8%
+[2026-12-19 20:41:17,537] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = BF16_Optimizer
+[2026-12-19 20:41:17,537] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using client LR scheduler
+[2026-12-19 20:41:17,537] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = <megatron.learning_rates.AnnealingLR object at 0x7060cdf6d210>
+[2026-12-19 20:41:17,537] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.007, 0.007], mom=[(0.9, 0.999), (0.9, 0.999)]
+[2026-12-19 20:41:17,538] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:41:17,538] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:41:17,556] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:41:17,556] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:41:17,556] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   bfloat16_enabled ............. True
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7060cdf6d1b0>
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:41:17,557] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:41:17,558] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:41:17,558] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:41:17,558] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:41:17,558] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:41:17,558] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:41:17,560] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   grad_accum_dtype ............. fp32
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 2
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   gradient_clipping ............ 1.0
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 1
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   loss_scale ................... 1.0
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:41:17,561] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:41:17,563] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:41:17,563] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:41:17,563] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   optimizer_name ............... adam
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   optimizer_params ............. {'lr': 0.007}
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   train_batch_size ............. 4
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  2
+[2026-12-19 20:41:17,564] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:41:17,565] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:41:17,565] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=False reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:41:17,567] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:41:17,568] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 4, 
+    "train_micro_batch_size_per_gpu": 2, 
+    "gradient_accumulation_steps": 2, 
+    "optimizer": {
+        "params": {
+            "lr": 0.007
+        }, 
+        "type": "Adam"
+    }, 
+    "fp32_allreduce": true, 
+    "bf16": {
+        "enabled": true, 
+        "immediate_grad_update": false
+    }, 
+    "gradient_clipping": 1.0, 
+    "zero_optimization": {
+        "stage": 0, 
+        "allgather_partitions": true, 
+        "reduce_scatter": true, 
+        "allgather_bucket_size": 5.000000e+08, 
+        "overlap_comm": false, 
+        "reduce_bucket_size": 5.000000e+08, 
+        "contiguous_gradients": false
+    }, 
+    "data_types": {
+        "grad_accum_dtype": "fp32"
+    }
+}
+[2026-12-19 20:41:17,568] [INFO] [engine.py:105:__init__] CONFIG: micro_batches=2 micro_batch_size=2
+[2026-12-19 20:41:17,568] [INFO] [engine.py:146:__init__] is_pipe_partitioned= True is_grad_partitioned= True
+[2026-12-19 20:41:17,705] [INFO] [engine.py:165:__init__] RANK=1 STAGE=0 LAYERS=7 [0, 7) STAGE_PARAMS=3409984 (3.410M) TOTAL_PARAMS=6819968 (6.820M) UNIQUE_PARAMS=6819968 (6.820M)
+[2026-12-19 20:41:17,705] [INFO] [engine.py:165:__init__] RANK=0 STAGE=0 LAYERS=7 [0, 7) STAGE_PARAMS=3409984 (3.410M) TOTAL_PARAMS=6819968 (6.820M) UNIQUE_PARAMS=6819968 (6.820M)
+ > number of parameters on model parallel rank 0: 3409984 > number of parameters on model parallel rank 1: 3409984
+
+ > total params: 6,819,968
+setting training data start iteration to 0
+setting validation data start iteration to 0
+done with setups ...
+time (ms) | train/valid/test data loaders: 674.11 | model and optimizer: 1223.64 | train/valid/test data iterators: 1.66
+training ...
+[2026-12-19 20:41:17,713] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step0 is about to be saved!
+[2026-12-19 20:41:17,732] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_00-model_00-model_states.pt...
+[2026-12-19 20:41:17,732] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_00-model_01-model_states.pt...
+[2026-12-19 20:41:17,747] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_00-model_00-model_states.pt.
+[2026-12-19 20:41:17,748] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_02-model_00-model_states.pt...
+[2026-12-19 20:41:17,754] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_00-model_01-model_states.pt.
+[2026-12-19 20:41:17,756] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_02-model_01-model_states.pt...
+[2026-12-19 20:41:17,757] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_02-model_00-model_states.pt.
+[2026-12-19 20:41:17,758] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_03-model_00-model_states.pt...
+[2026-12-19 20:41:17,761] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_03-model_00-model_states.pt.
+[2026-12-19 20:41:17,761] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_05-model_00-model_states.pt...
+[2026-12-19 20:41:17,762] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_02-model_01-model_states.pt.
+[2026-12-19 20:41:17,763] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_05-model_00-model_states.pt.
+[2026-12-19 20:41:17,763] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_03-model_01-model_states.pt...
+[2026-12-19 20:41:17,765] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: checkpoints/full/global_step0/mp_rank_00_model_states.pt
+[2026-12-19 20:41:17,765] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/mp_rank_00_model_states.pt...
+[2026-12-19 20:41:17,767] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/mp_rank_00_model_states.pt.
+[2026-12-19 20:41:17,769] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt...
+[2026-12-19 20:41:17,769] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_03-model_01-model_states.pt.
+[2026-12-19 20:41:17,769] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/layer_05-model_01-model_states.pt...
+[2026-12-19 20:41:17,773] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/layer_05-model_01-model_states.pt.
+[2026-12-19 20:41:17,775] [INFO] [logging.py:107:log_dist] [Rank 1] Saving model checkpoint: checkpoints/full/global_step0/mp_rank_01_model_states.pt
+[2026-12-19 20:41:17,775] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/mp_rank_01_model_states.pt...
+[2026-12-19 20:41:17,778] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/mp_rank_01_model_states.pt.
+[2026-12-19 20:41:17,779] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt...
+[2026-12-19 20:41:17,813] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt.
+[2026-12-19 20:41:17,815] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt
+[2026-12-19 20:41:17,815] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step0 is ready now!
+[2026-12-19 20:41:17,845] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt.
+[2026-12-19 20:41:17,845] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step0/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt
+[2026-12-19 20:41:17,845] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step0 is ready now!
+ samples/sec: 6.949 | iteration        1/       3 | elapsed time per iteration (ms): 575.7 | learning rate: 7.000E-03 | approx flops per GPU: 9.4GFLOPS | lm_loss: 1.086703E+01 | number of skipped iterations:   0 | number of nan iterations:   0 |
+after 1 iterations memory (MB) | allocated: 133.08056640625 | max allocated: 133.08154296875 | reserved: 156.0 | max reserved: 156.0
+time (ms)
+ samples/sec: 47.357 | iteration        2/       3 | elapsed time per iteration (ms): 84.5 | learning rate: 7.000E-03 | approx flops per GPU: 63.9GFLOPS | lm_loss: 1.082304E+01 | number of skipped iterations:   0 | number of nan iterations:   0 |
+time (ms)
+[2026-12-19 20:41:18,512] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step2 is about to be saved!
+[2026-12-19 20:41:18,521] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_00-model_01-model_states.pt...
+[2026-12-19 20:41:18,522] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_00-model_00-model_states.pt...
+[2026-12-19 20:41:18,537] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_00-model_01-model_states.pt.
+[2026-12-19 20:41:18,538] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_02-model_01-model_states.pt...
+[2026-12-19 20:41:18,545] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_00-model_00-model_states.pt.
+[2026-12-19 20:41:18,546] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_02-model_00-model_states.pt...
+[2026-12-19 20:41:18,547] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_02-model_01-model_states.pt.
+[2026-12-19 20:41:18,549] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_03-model_01-model_states.pt...
+[2026-12-19 20:41:18,549] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_02-model_00-model_states.pt.
+[2026-12-19 20:41:18,550] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_03-model_01-model_states.pt.
+[2026-12-19 20:41:18,551] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_05-model_01-model_states.pt...
+[2026-12-19 20:41:18,552] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_03-model_00-model_states.pt...
+[2026-12-19 20:41:18,552] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_05-model_01-model_states.pt.
+[2026-12-19 20:41:18,552] [INFO] [logging.py:107:log_dist] [Rank 1] Saving model checkpoint: checkpoints/full/global_step2/mp_rank_01_model_states.pt
+[2026-12-19 20:41:18,553] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_03-model_00-model_states.pt.
+[2026-12-19 20:41:18,554] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/mp_rank_01_model_states.pt...
+[2026-12-19 20:41:18,554] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/layer_05-model_00-model_states.pt...
+[2026-12-19 20:41:18,555] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/layer_05-model_00-model_states.pt.
+[2026-12-19 20:41:18,555] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: checkpoints/full/global_step2/mp_rank_00_model_states.pt
+[2026-12-19 20:41:18,555] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/mp_rank_01_model_states.pt.
+[2026-12-19 20:41:18,555] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/mp_rank_00_model_states.pt...
+[2026-12-19 20:41:18,556] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt...
+[2026-12-19 20:41:18,556] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/mp_rank_00_model_states.pt.
+[2026-12-19 20:41:18,558] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt...
+[2026-12-19 20:41:18,661] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt.
+[2026-12-19 20:41:18,661] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt.
+[2026-12-19 20:41:18,661] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt
+[2026-12-19 20:41:18,661] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step2 is ready now!
+[2026-12-19 20:41:18,662] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step2/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt
+[2026-12-19 20:41:18,663] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step2 is ready now!
+ samples/sec: 15.619 | iteration        3/       3 | elapsed time per iteration (ms): 256.1 | learning rate: 7.000E-03 | approx flops per GPU: 21.1GFLOPS | lm_loss: 1.033349E+01 | number of skipped iterations:   0 | number of nan iterations:   0 |
+time (ms)
+[2026-12-19 20:41:18,768] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step3 is about to be saved!
+[2026-12-19 20:41:18,776] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_00-model_01-model_states.pt...
+[2026-12-19 20:41:18,776] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_00-model_00-model_states.pt...
+[2026-12-19 20:41:18,792] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_00-model_01-model_states.pt.
+[2026-12-19 20:41:18,792] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_02-model_01-model_states.pt...
+[2026-12-19 20:41:18,799] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_00-model_00-model_states.pt.
+[2026-12-19 20:41:18,799] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_02-model_00-model_states.pt...
+[2026-12-19 20:41:18,800] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_02-model_01-model_states.pt.
+[2026-12-19 20:41:18,801] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_02-model_00-model_states.pt.
+[2026-12-19 20:41:18,802] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_03-model_00-model_states.pt...
+[2026-12-19 20:41:18,802] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_03-model_01-model_states.pt...
+[2026-12-19 20:41:18,803] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_03-model_00-model_states.pt.
+[2026-12-19 20:41:18,803] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_03-model_01-model_states.pt.
+[2026-12-19 20:41:18,805] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_05-model_00-model_states.pt...
+[2026-12-19 20:41:18,805] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_05-model_01-model_states.pt...
+[2026-12-19 20:41:18,806] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_05-model_00-model_states.pt.
+[2026-12-19 20:41:18,806] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_05-model_01-model_states.pt.
+[2026-12-19 20:41:18,806] [INFO] [logging.py:107:log_dist] [Rank 1] Saving model checkpoint: checkpoints/full/global_step3/mp_rank_01_model_states.pt
+[2026-12-19 20:41:18,806] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: checkpoints/full/global_step3/mp_rank_00_model_states.pt
+[2026-12-19 20:41:18,806] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/mp_rank_01_model_states.pt...
+[2026-12-19 20:41:18,806] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/mp_rank_00_model_states.pt...
+[2026-12-19 20:41:18,807] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/mp_rank_01_model_states.pt.
+[2026-12-19 20:41:18,809] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt...
+[2026-12-19 20:41:18,810] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/mp_rank_00_model_states.pt.
+[2026-12-19 20:41:18,812] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt...
+[2026-12-19 20:41:18,910] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt.
+[2026-12-19 20:41:18,910] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt.
+[2026-12-19 20:41:18,910] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt
+[2026-12-19 20:41:18,910] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step3 is ready now!
+[2026-12-19 20:41:18,911] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt
+[2026-12-19 20:41:18,913] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step3 is ready now!
+[2026-12-19 20:41:18,914] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step3 is about to be saved!
+[2026-12-19 20:41:18,918] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_00-model_00-model_states.pt...
+[2026-12-19 20:41:18,918] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_00-model_01-model_states.pt...
+[2026-12-19 20:41:18,928] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_00-model_01-model_states.pt.
+[2026-12-19 20:41:18,929] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_02-model_01-model_states.pt...
+[2026-12-19 20:41:18,932] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_00-model_00-model_states.pt.
+[2026-12-19 20:41:18,935] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_02-model_00-model_states.pt...
+[2026-12-19 20:41:18,957] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_02-model_01-model_states.pt.
+[2026-12-19 20:41:18,957] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_02-model_00-model_states.pt.
+[2026-12-19 20:41:18,957] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_03-model_01-model_states.pt...
+[2026-12-19 20:41:18,958] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_03-model_00-model_states.pt...
+[2026-12-19 20:41:18,961] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_03-model_00-model_states.pt.
+[2026-12-19 20:41:18,961] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_03-model_01-model_states.pt.
+[2026-12-19 20:41:18,963] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_05-model_00-model_states.pt...
+[2026-12-19 20:41:18,963] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/layer_05-model_01-model_states.pt...
+[2026-12-19 20:41:18,964] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_05-model_00-model_states.pt.
+[2026-12-19 20:41:18,964] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/layer_05-model_01-model_states.pt.
+[2026-12-19 20:41:18,964] [INFO] [logging.py:107:log_dist] [Rank 1] Saving model checkpoint: checkpoints/full/global_step3/mp_rank_01_model_states.pt
+[2026-12-19 20:41:18,964] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/mp_rank_01_model_states.pt...
+[2026-12-19 20:41:18,964] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: checkpoints/full/global_step3/mp_rank_00_model_states.pt
+[2026-12-19 20:41:18,966] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/mp_rank_00_model_states.pt...
+[2026-12-19 20:41:18,967] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/mp_rank_01_model_states.pt.
+[2026-12-19 20:41:18,967] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/mp_rank_00_model_states.pt.
+[2026-12-19 20:41:18,968] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt...
+[2026-12-19 20:41:18,968] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt...
+[2026-12-19 20:41:19,071] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt.
+[2026-12-19 20:41:19,072] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_01_optim_states.pt
+[2026-12-19 20:41:19,072] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step3 is ready now!
+[2026-12-19 20:41:19,182] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt.
+[2026-12-19 20:41:19,259] [INFO] [engine.py:3661:_save_zero_checkpoint] bf16_zero checkpoint saved checkpoints/full/global_step3/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt
+[2026-12-19 20:41:19,260] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step3 is ready now!
+[2026-12-19 20:41:21,545] [INFO] [launch.py:351:main] Process 157 exits successfully.
+[2026-12-19 20:41:21,546] [INFO] [launch.py:351:main] Process 158 exits successfully.

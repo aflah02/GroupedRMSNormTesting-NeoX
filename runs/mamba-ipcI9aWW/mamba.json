@@ -1,0 +1,36 @@
+{
+  "sequential": {
+    "4": {
+      "original": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension.",
+      "omitted": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension.",
+      "explicit_one": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension."
+    },
+    "1": {
+      "one_group": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 8.940696716308594e-08
+      },
+      "legacy": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 8.940696716308594e-08
+      }
+    }
+  },
+  "pipeline": {
+    "4": {
+      "original": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension.",
+      "omitted": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension.",
+      "explicit_one": "Cannot export rmsnorm_num_groups=4 to mamba_ssm. Its final RMSNorm normalizes over the full hidden dimension."
+    },
+    "1": {
+      "one_group": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 7.450580596923828e-08
+      },
+      "legacy": {
+        "logits_compared": 6144,
+        "max_abs_logit_delta": 7.450580596923828e-08
+      }
+    }
+  }
+}

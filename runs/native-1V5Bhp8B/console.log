@@ -1,0 +1,1390 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs ['NVIDIA H100 PCIe']
+[2026-12-19 20:48:01,426] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 20:48:10,700] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:48:10,700] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+> initializing model parallel with size 1
+MPU DP: [0]
+MPU PP: [0]
+MPU MP: [0]
+[2026-12-19 20:48:10,705] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3135 and data parallel seed: 417
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:10,708] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:10,899] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:10,900] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:11,188] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:11,189] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:11,189] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:11,189] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd7ba560>
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:11,190] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:11,191] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:11,192] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:11,193] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:11,193] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:11,900] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step1 is about to be saved!
+[2026-12-19 20:48:11,916] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: grouped-0/global_step1/mp_rank_00_model_states.pt
+[2026-12-19 20:48:11,916] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:11,921] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:11,921] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step1 is ready now!
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:11,926] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:11,937] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:11,938] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:11,941] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:11,941] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:11,941] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:11,942] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:11,942] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:11,942] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:11,942] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:11,942] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:11,942] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:11,942] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:11,942] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:11,942] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd50a860>
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:11,943] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:11,944] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:11,945] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:11,945] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:11,946] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:11,948] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:11,948] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:11,949] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+ > validated currently set args with arguments in the checkpoint ...
+  successfully loaded grouped-0/global_step1/mp_rank_00_model_states.pt
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:11,976] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:11,986] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:11,986] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:11,988] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:11,989] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:11,989] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:11,989] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:11,989] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd0f7910>
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:11,990] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:11,991] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:11,992] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:11,992] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:11,993] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:11,995] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:11,995] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:11,997] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,026] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step1 is about to be saved!
+[2026-12-19 20:48:12,029] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: ordinary/global_step1/mp_rank_00_model_states.pt
+[2026-12-19 20:48:12,029] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving ordinary/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,033] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved ordinary/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,033] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step1 is ready now!
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+Saving model into fp32 precision...
+Detected MLP naming convention: new
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 189.02it/s]
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+Saving model into fp32 precision...
+Detected MLP naming convention: new
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 974.40it/s]
+[2026-12-19 20:48:12,555] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,558] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,559] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,562] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+ > validated currently set args with arguments in the checkpoint ...
+  successfully loaded grouped-0/global_step1/mp_rank_00_model_states.pt
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:12,589] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:12,595] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:12,595] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:12,656] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:12,656] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:12,656] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:12,656] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:12,656] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:12,657] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:12,657] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:12,657] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:12,657] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd50b1c0>
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:12,657] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:12,658] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:12,659] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:12,660] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:12,660] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:12,660] [INFO] [engine.py:105:__init__] CONFIG: micro_batches=1 micro_batch_size=1
+[2026-12-19 20:48:12,660] [INFO] [engine.py:146:__init__] is_pipe_partitioned= False is_grad_partitioned= False
+[2026-12-19 20:48:12,718] [INFO] [engine.py:165:__init__] RANK=0 STAGE=0 LAYERS=7 [0, 7) STAGE_PARAMS=131264 (0.131M) TOTAL_PARAMS=131264 (0.131M) UNIQUE_PARAMS=131264 (0.131M)
+[2026-12-19 20:48:12,723] [INFO] [logging.py:107:log_dist] [Rank 0] [Torch] Checkpoint global_step1 is about to be saved!
+[2026-12-19 20:48:12,726] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:12,727] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:12,727] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:12,728] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:12,729] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:12,730] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:12,730] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:12,730] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:12,730] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:12,731] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/layer_06-model_00-model_states.pt.
+[2026-12-19 20:48:12,732] [INFO] [logging.py:107:log_dist] [Rank 0] Saving model checkpoint: grouped-1/global_step1/mp_rank_00_model_states.pt
+[2026-12-19 20:48:12,732] [INFO] [torch_checkpoint_engine.py:21:save] [Torch] Saving grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,732] [INFO] [torch_checkpoint_engine.py:23:save] [Torch] Saved grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,732] [INFO] [torch_checkpoint_engine.py:33:commit] [Torch] Checkpoint global_step1 is ready now!
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:12,736] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:12,741] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:12,741] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:12,804] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:12,804] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:12,804] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:12,804] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:12,804] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:12,805] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:12,805] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:12,805] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:12,805] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:12,805] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd0f7910>
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:12,806] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:12,807] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:12,808] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:12,808] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:12,808] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:12,808] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:12,808] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:12,808] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:12,808] [INFO] [engine.py:105:__init__] CONFIG: micro_batches=1 micro_batch_size=1
+[2026-12-19 20:48:12,808] [INFO] [engine.py:146:__init__] is_pipe_partitioned= False is_grad_partitioned= False
+[2026-12-19 20:48:12,867] [INFO] [engine.py:165:__init__] RANK=0 STAGE=0 LAYERS=7 [0, 7) STAGE_PARAMS=131264 (0.131M) TOTAL_PARAMS=131264 (0.131M) UNIQUE_PARAMS=131264 (0.131M)
+[2026-12-19 20:48:12,870] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,871] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,872] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:12,874] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:12,875] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:12,877] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:12,878] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:12,879] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:12,881] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:12,883] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:12,883] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:12,885] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:12,887] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:12,888] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:12,888] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:12,890] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:12,891] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:12,892] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:12,892] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:12,893] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:12,893] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:12,894] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+[2026-12-19 20:48:12,894] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:12,895] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+ > validated currently set args with arguments in the checkpoint ...
+  successfully loaded grouped-1/global_step1/mp_rank_00_model_states.pt
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:12,906] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:12,913] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:12,913] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:12,976] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:12,977] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:12,977] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:12,978] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:12,978] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:12,978] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:12,979] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:12,979] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:12,980] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:12,980] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:12,980] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:12,980] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:12,981] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:12,981] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x7e2acd7ba4a0>
+[2026-12-19 20:48:12,982] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:12,983] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:12,984] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:12,985] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:12,986] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:12,987] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:12,988] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:12,988] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:12,988] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:12,988] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:12,988] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:12,989] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:12,990] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:12,991] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:12,991] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:12,991] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:12,991] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:12,991] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:12,991] [INFO] [engine.py:105:__init__] CONFIG: micro_batches=1 micro_batch_size=1
+[2026-12-19 20:48:12,991] [INFO] [engine.py:146:__init__] is_pipe_partitioned= False is_grad_partitioned= False
+[2026-12-19 20:48:13,051] [INFO] [engine.py:165:__init__] RANK=0 STAGE=0 LAYERS=7 [0, 7) STAGE_PARAMS=131264 (0.131M) TOTAL_PARAMS=131264 (0.131M) UNIQUE_PARAMS=131264 (0.131M)
+[2026-12-19 20:48:13,076] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:13,077] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:13,077] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:13,078] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:13,079] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:13,080] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:13,081] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:13,082] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:13,083] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:13,085] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:13,085] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:13,087] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:13,088] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:13,090] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:13,090] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:13,092] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:13,094] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:13,095] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:13,096] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:13,097] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:13,098] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:13,099] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+[2026-12-19 20:48:13,100] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:13,101] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+Detected 'pipe-parallel-size' of 1, assuming model is saved as PipelineModule...
+Detected 'pipe-parallel-size' of 1, assuming model is saved as PipelineModule...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+Saving model into fp32 precision...
+Detected MLP naming convention: new
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 444.15it/s]
+Detected 'pipe-parallel-size' of 1, assuming model is saved as PipelineModule...
+Detected 'pipe-parallel-size' of 1, assuming model is saved as PipelineModule...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+Saving model into fp32 precision...
+Detected MLP naming convention: new
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 703.33it/s]
+[2026-12-19 20:48:13,292] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:13,292] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:13,293] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:13,293] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:13,293] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:13,294] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:13,294] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt...
+[2026-12-19 20:48:13,294] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_00-model_00-model_states.pt.
+[2026-12-19 20:48:13,294] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:13,295] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:13,295] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt...
+[2026-12-19 20:48:13,296] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_02-model_00-model_states.pt.
+[2026-12-19 20:48:13,297] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:13,297] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:13,297] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt...
+[2026-12-19 20:48:13,298] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_03-model_00-model_states.pt.
+[2026-12-19 20:48:13,299] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:13,299] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:13,299] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt...
+[2026-12-19 20:48:13,299] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_05-model_00-model_states.pt.
+[2026-12-19 20:48:13,300] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:13,300] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+[2026-12-19 20:48:13,300] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt...
+[2026-12-19 20:48:13,301] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-1/global_step1/layer_06-model_00-model_states.pt.
+ > validated currently set args with arguments in the checkpoint ...
+  successfully loaded grouped-1/global_step1/mp_rank_00_model_states.pt
+native {'sequential': {'saved_groups': 4, 'matching_resume_max_logit_delta': 0, 'mismatch_error': 'rmsnorm_num_groups value from checkpoint (4) is not equal to the currently set argument value (1).', 'llama': {'delta_to_grouped': 0.17305020987987518, 'delta_to_ungrouped': 1.7881393432617188e-07}, 'mistral': {'delta_to_grouped': 0.17305020987987518, 'delta_to_ungrouped': 1.7881393432617188e-07}, 'legacy_resume_max_logit_delta': 0}, 'pipeline': {'saved_groups': 4, 'matching_resume_max_logit_delta': 0, 'mismatch_error': 'rmsnorm_num_groups value from checkpoint (4) is not equal to the currently set argument value (1).', 'llama': {'delta_to_grouped': 0.12573060393333435, 'delta_to_ungrouped': 2.086162567138672e-07}, 'mistral': {'delta_to_grouped': 0.12573060393333435, 'delta_to_ungrouped': 2.086162567138672e-07}, 'legacy_resume_max_logit_delta': 0}}
+[2026-12-19 20:48:26,038] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 20:48:35,766] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:48:35,766] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+> initializing model parallel with size 1
+MPU DP: [0]
+MPU PP: [0]
+MPU MP: [0]
+[2026-12-19 20:48:35,769] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3135 and data parallel seed: 417
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:35,771] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:35,926] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:35,926] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:36,194] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:36,195] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:36,196] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:36,196] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:36,197] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:36,197] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:36,197] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:36,197] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:36,198] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:36,199] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:36,199] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:36,199] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:36,199] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:36,200] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:36,200] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:36,200] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:36,200] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x79190a119030>
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:36,201] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:36,202] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:36,203] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:36,204] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:36,205] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:36,206] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:36,206] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:36,206] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:36,206] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:36,206] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:36,207] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:36,208] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:36,209] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:36,210] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:36,210] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:36,211] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:36,214] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:36,214] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:36,216] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from grouped-0/global_step1/mp_rank_00_model_states.pt.
+ > validated currently set args with arguments in the checkpoint ...
+  successfully loaded grouped-0/global_step1/mp_rank_00_model_states.pt
+optimized {'iteration': 1, 'delta_to_grouped': 0.17305026948451996, 'delta_to_ungrouped': 0.0}
+[2026-12-19 20:48:47,076] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 20:48:55,002] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-19 20:48:55,002] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+> initializing model parallel with size 1
+MPU DP: [0]
+MPU PP: [0]
+MPU MP: [0]
+[2026-12-19 20:48:55,006] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3135 and data parallel seed: 417
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-19 20:48:55,008] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: ParallelLinearPipe
+  loss: _pipeline_loss
+[2026-12-19 20:48:55,175] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed info: version=0.16.5+0c91f204, git-hash=0c91f204, git-branch=master
+[2026-12-19 20:48:55,175] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-19 20:48:55,479] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+[2026-12-19 20:48:55,480] [INFO] [logging.py:107:log_dist] [Rank 0] Using client Optimizer as basic optimizer
+[2026-12-19 20:48:55,481] [INFO] [logging.py:107:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-19 20:48:55,481] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Basic Optimizer = AdamW
+[2026-12-19 20:48:55,482] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed Final Optimizer = AdamW
+[2026-12-19 20:48:55,482] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = None
+[2026-12-19 20:48:55,482] [INFO] [logging.py:107:log_dist] [Rank 0] DeepSpeed LR Scheduler = None
+[2026-12-19 20:48:55,482] [INFO] [logging.py:107:log_dist] [Rank 0] step=0, skipped=0, lr=[0.001], mom=[(0.9, 0.999)]
+[2026-12-19 20:48:55,483] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-19 20:48:55,484] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-19 20:48:55,484] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-19 20:48:55,485] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-19 20:48:55,485] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   bfloat16_enabled ............. False
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0x71a82851ec50>
+[2026-12-19 20:48:55,486] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-19 20:48:55,487] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-19 20:48:55,488] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 1
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   gradient_clipping ............ 0.0
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-19 20:48:55,489] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 65536
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   loss_scale ................... 0
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-19 20:48:55,490] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   optimizer_name ............... None
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   optimizer_params ............. None
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   scheduler_name ............... None
+[2026-12-19 20:48:55,491] [INFO] [config.py:1005:print]   scheduler_params ............. None
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   steps_per_print .............. 10
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   train_batch_size ............. 1
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-19 20:48:55,492] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   zero_config .................. stage=0 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=500000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=500000000 overlap_comm=False load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=None sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   zero_enabled ................. False
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-19 20:48:55,493] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 0
+[2026-12-19 20:48:55,493] [INFO] [config.py:991:print_user_config]   json = {
+    "train_batch_size": 1
+}
+[2026-12-19 20:48:55,497] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from ordinary/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:55,499] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from ordinary/global_step1/mp_rank_00_model_states.pt.
+[2026-12-19 20:48:55,500] [INFO] [torch_checkpoint_engine.py:27:load] [Torch] Loading checkpoint from ordinary/global_step1/mp_rank_00_model_states.pt...
+[2026-12-19 20:48:55,502] [INFO] [torch_checkpoint_engine.py:29:load] [Torch] Loaded checkpoint from ordinary/global_step1/mp_rank_00_model_states.pt.
+upstream {'default_checkpoint_error': "'NeoXArgs' object has no attribute 'rmsnorm_num_groups'"}

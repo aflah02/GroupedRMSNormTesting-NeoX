@@ -1,0 +1,11 @@
+{
+  "source_norm_groups": {
+    "sequential.2.norm": 1,
+    "sequential.4.norm": 4
+  },
+  "checkpoint_groups": 4,
+  "converted_norm": "RMSNorm",
+  "logits": 6144,
+  "delta_to_grouped": 0.11677159368991852,
+  "delta_to_ungrouped": 8.940696716308594e-08
+}

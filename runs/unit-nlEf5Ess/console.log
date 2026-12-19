@@ -1,0 +1,218 @@
+Python 3.10.12 Torch 2.3.0a0+ebedce2 CUDA 12.3
+deepspeed 0.16.5+0c91f204
+transformers 4.51.3
+mamba-ssm unavailable
+GPUs []
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/tmp/tmp.9MylW8gZxC/.hypothesis/examples')
+rootdir: /tmp/tmp.9MylW8gZxC/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 121 items
+Running 121 items in this shard: unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype1], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype1], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype0], unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype1], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides0-at least 1], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides1-divisible by `rmsnorm_num_groups`], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides2-requires `norm='rmsnorm'`], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides3-rmsnorm_fusion], unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides4-te_layernorm_mlp], unit/test_grouped_rmsnorm.py::test_hf_export_rejects_grouped_rmsnorm, unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm-num-groups], unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm_num_groups], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-pipeline], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-sequential], unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-pipeline], unit/test_grouped_rmsnorm.py::test_model_groups_only_layer_and_final_norms, unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[None-False], unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[4-True], unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[2-True], unit/test_qk_layernorm.py::test_qk_norm_sharing_rejects_different_sizes, unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_accepts_opt_in, unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[False-across_heads-use_qk_norm=True], unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[True-per_head-qk_norm_type='across_heads'], unit/test_qk_layernorm.py::test_qk_norm_validation_rejects_unknown_type, unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True], unit/test_qk_layernorm.py::test_explicit_qk_norm_allows_te_model_norm_with_cross_tp_stats, unit/test_qk_layernorm.py::test_get_norm_allows_qk_norm_to_override_model_norm, unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides0], unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides1], unit/test_qk_layernorm.py::test_qk_norm_rejects_transformer_engine_attention, unit/test_qk_layernorm.py::test_renamed_use_qk_layernorm_is_rejected, unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-True-2-False-True], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False], unit/test_qk_layernorm.py::test_qk_rmsnorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_qk_norm_layernorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_non_parametric_layernorm_across_tp_has_no_affine, unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_qk_norm_across_tp_matches_full_projection_forward_and_backward, unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_matches_full_projection_near_zero, unit/test_qk_layernorm.py::test_qk_norm_grads_are_synced_per_mode_across_tp, unit/test_v_norm.py::test_v_norm_validation_accepts[overrides0], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides1], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides2], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides3], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides4], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides5], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides6], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides0], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides1], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides2], unit/test_v_norm.py::test_v_norm_across_tp_requires_across_heads, unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True], unit/test_v_norm.py::test_v_norm_rejects_transformer_engine_attention, unit/test_v_norm.py::test_v_norm_validation_rejects_unknown_type, unit/test_v_norm.py::test_neox_args_validate_v_norm_options, unit/test_v_norm.py::test_non_parametric_rmsnorm_is_accepted_wherever_a_norm_type_is, unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm], unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm], unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing, unit/test_v_norm.py::test_checkpoint_checks_rmsnorm_num_groups[1-4], unit/test_v_norm.py::test_checkpoint_checks_rmsnorm_num_groups[4-1], unit/test_v_norm.py::test_non_parametric_rmsnorm_has_no_weight_and_keeps_dtype, unit/test_v_norm.py::test_get_norm_builds_non_parametric_rmsnorm, unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-gqa], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-gqa], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-gqa], unit/test_v_norm.py::test_v_norm_parameter_shapes[config0-2-None], unit/test_v_norm.py::test_v_norm_parameter_shapes[config1-2-shape1], unit/test_v_norm.py::test_v_norm_parameter_shapes[config2-2-shape2], unit/test_v_norm.py::test_v_norm_parameter_shapes[config3-None-shape3], unit/test_v_norm.py::test_v_norm_inherits_model_norm_and_is_absent_when_disabled, unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[mha], unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[gqa], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-layernorm-False-2-True-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-layernorm-True-2-False-True], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False], unit/test_v_norm.py::test_tp_grad_handling_handles_a_repeated_norm_once, unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[non_parametric_rmsnorm], unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[rmsnorm], unit/test_v_norm.py::test_v_norm_across_tp_matches_full_projection_forward_and_backward, unit/test_v_norm.py::test_hf_export_rejects_v_norm[neox], unit/test_v_norm.py::test_hf_export_rejects_v_norm[llama], unit/test_v_norm.py::test_hf_export_rejects_v_norm[mistral], unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1], unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2], ::test_grouped_norm_and_gradients[dtype0-1], ::test_grouped_norm_and_gradients[dtype0-3], ::test_grouped_norm_and_gradients[dtype0-12], ::test_grouped_norm_and_gradients[dtype1-1], ::test_grouped_norm_and_gradients[dtype1-3], ::test_grouped_norm_and_gradients[dtype1-12], ::test_empty_batch_or_sequence[1-shape0], ::test_empty_batch_or_sequence[1-shape1], ::test_empty_batch_or_sequence[3-shape0], ::test_empty_batch_or_sequence[3-shape1]
+
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0] PASSED [  0%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype1] PASSED [  1%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype0] PASSED [  2%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[2560-2-dtype1] PASSED [  3%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype0] PASSED [  4%]
+tests/unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[4096-4-dtype1] PASSED [  4%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides0-at least 1] PASSED [  5%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides1-divisible by `rmsnorm_num_groups`] PASSED [  6%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides2-requires `norm='rmsnorm'`] PASSED [  7%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides3-rmsnorm_fusion] PASSED [  8%]
+tests/unit/test_grouped_rmsnorm.py::test_invalid_grouped_rmsnorm_config_raises[overrides4-te_layernorm_mlp] PASSED [  9%]
+tests/unit/test_grouped_rmsnorm.py::test_hf_export_rejects_grouped_rmsnorm PASSED [  9%]
+tests/unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm-num-groups] PASSED [ 10%]
+tests/unit/test_grouped_rmsnorm.py::test_mamba_export_rejects_grouped_config[rmsnorm_num_groups] PASSED [ 11%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-sequential] PASSED [ 12%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-omitted-pipeline] PASSED [ 13%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-sequential] PASSED [ 14%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mamba-explicit-one-pipeline] PASSED [ 14%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-sequential] PASSED [ 15%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-omitted-pipeline] PASSED [ 16%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-sequential] PASSED [ 17%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[llama-explicit-one-pipeline] PASSED [ 18%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-sequential] PASSED [ 19%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-omitted-pipeline] PASSED [ 19%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-sequential] PASSED [ 20%]
+tests/unit/test_grouped_rmsnorm.py::test_export_checks_saved_group_count[mistral-explicit-one-pipeline] PASSED [ 21%]
+tests/unit/test_grouped_rmsnorm.py::test_model_groups_only_layer_and_final_norms PASSED [ 22%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[None-False] PASSED [ 23%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[4-True] PASSED [ 23%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[2-True] PASSED [ 24%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_rejects_different_sizes PASSED [ 25%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_accepts_opt_in PASSED [ 26%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[False-across_heads-use_qk_norm=True] PASSED [ 27%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[True-per_head-qk_norm_type='across_heads'] PASSED [ 28%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_validation_rejects_unknown_type PASSED [ 28%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine] PASSED [ 29%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine] PASSED [ 30%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True] PASSED [ 31%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True] PASSED [ 32%]
+tests/unit/test_qk_layernorm.py::test_explicit_qk_norm_allows_te_model_norm_with_cross_tp_stats PASSED [ 33%]
+tests/unit/test_qk_layernorm.py::test_get_norm_allows_qk_norm_to_override_model_norm PASSED [ 33%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides0] PASSED [ 34%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides1] PASSED [ 35%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_rejects_transformer_engine_attention PASSED [ 36%]
+tests/unit/test_qk_layernorm.py::test_renamed_use_qk_layernorm_is_rejected PASSED [ 37%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False] PASSED [ 38%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True] PASSED [ 38%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-True-2-False-True] PASSED [ 39%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False] PASSED [ 40%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False] PASSED [ 41%]
+tests/unit/test_qk_layernorm.py::test_qk_rmsnorm_across_tp_packs_stats_into_one_collective PASSED [ 42%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_layernorm_across_tp_packs_stats_into_one_collective PASSED [ 42%]
+tests/unit/test_qk_layernorm.py::test_non_parametric_layernorm_across_tp_has_no_affine PASSED [ 43%]
+tests/unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_packs_stats_into_one_collective PASSED [ 44%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_matches_full_projection_forward_and_backward PASSED [ 45%]
+tests/unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_matches_full_projection_near_zero PASSED [ 46%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_grads_are_synced_per_mode_across_tp PASSED [ 47%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides0] PASSED [ 47%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides1] PASSED [ 48%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides2] PASSED [ 49%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides3] PASSED [ 50%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides4] PASSED [ 51%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides5] PASSED [ 52%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides6] PASSED [ 52%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides0] PASSED [ 53%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides1] PASSED [ 54%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides2] PASSED [ 55%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_requires_across_heads PASSED [ 56%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine] PASSED [ 57%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine] PASSED [ 57%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True] PASSED [ 58%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True] PASSED [ 59%]
+tests/unit/test_v_norm.py::test_v_norm_rejects_transformer_engine_attention PASSED [ 60%]
+tests/unit/test_v_norm.py::test_v_norm_validation_rejects_unknown_type PASSED [ 61%]
+tests/unit/test_v_norm.py::test_neox_args_validate_v_norm_options PASSED [ 61%]
+tests/unit/test_v_norm.py::test_non_parametric_rmsnorm_is_accepted_wherever_a_norm_type_is PASSED [ 62%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm] PASSED [ 63%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm] PASSED [ 64%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing PASSED [ 65%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_rmsnorm_num_groups[1-4] PASSED [ 66%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_rmsnorm_num_groups[4-1] PASSED [ 66%]
+tests/unit/test_v_norm.py::test_non_parametric_rmsnorm_has_no_weight_and_keeps_dtype PASSED [ 67%]
+tests/unit/test_v_norm.py::test_get_norm_builds_non_parametric_rmsnorm PASSED [ 68%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-mha] PASSED [ 69%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-gqa] PASSED [ 70%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-mha] PASSED [ 71%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-gqa] PASSED [ 71%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-mha] PASSED [ 72%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-gqa] PASSED [ 73%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config0-2-None] PASSED [ 74%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config1-2-shape1] PASSED [ 75%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config2-2-shape2] PASSED [ 76%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config3-None-shape3] PASSED [ 76%]
+tests/unit/test_v_norm.py::test_v_norm_inherits_model_norm_and_is_absent_when_disabled PASSED [ 77%]
+tests/unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[mha] PASSED [ 78%]
+tests/unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[gqa] PASSED [ 79%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False] PASSED [ 80%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-layernorm-False-2-True-False] PASSED [ 80%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True] PASSED [ 81%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-layernorm-True-2-False-True] PASSED [ 82%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False] PASSED [ 83%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False] PASSED [ 84%]
+tests/unit/test_v_norm.py::test_tp_grad_handling_handles_a_repeated_norm_once PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[non_parametric_rmsnorm] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[rmsnorm] PASSED [ 86%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_matches_full_projection_forward_and_backward PASSED [ 87%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[neox] PASSED    [ 88%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[llama] PASSED   [ 89%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[mistral] PASSED [ 90%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1] PASSED [ 90%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2] PASSED [ 91%]
+tests/::test_grouped_norm_and_gradients[dtype0-1] PASSED                 [ 92%]
+tests/::test_grouped_norm_and_gradients[dtype0-3] PASSED                 [ 93%]
+tests/::test_grouped_norm_and_gradients[dtype0-12] PASSED                [ 94%]
+tests/::test_grouped_norm_and_gradients[dtype1-1] PASSED                 [ 95%]
+tests/::test_grouped_norm_and_gradients[dtype1-3] PASSED                 [ 95%]
+tests/::test_grouped_norm_and_gradients[dtype1-12] PASSED                [ 96%]
+tests/::test_empty_batch_or_sequence[1-shape0] PASSED                    [ 97%]
+tests/::test_empty_batch_or_sequence[1-shape1] PASSED                    [ 98%]
+tests/::test_empty_batch_or_sequence[3-shape0] FAILED                    [ 99%]
+tests/::test_empty_batch_or_sequence[3-shape1] FAILED                    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_empty_batch_or_sequence[3-shape0] ____________________
+
+shape = (0, 3, 12), groups = 3
+
+    @pytest.mark.parametrize("shape", [(0, 3, 12), (2, 0, 12)])
+    @pytest.mark.parametrize("groups", [1, 3])
+    def test_empty_batch_or_sequence(shape, groups):
+        norm = RMSNorm(12, num_groups=groups)
+        x = torch.empty(shape, requires_grad=True)
+>       y = norm(x)
+
+/checkout/logs/grouped_rmsnorm_testing/test_numerics.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1511: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1520: in _call_impl
+    return forward_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RMSNorm(), x = tensor([], size=(0, 3, 12), requires_grad=True)
+
+    def forward(self, x):
+        dtype = x.dtype
+        if self.p >= 0.0 and self.p <= 1.0:
+            partial_size = int(self.d * self.p)
+            x, _ = torch.split(x, [partial_size, self.d - partial_size], dim=-1)
+    
+        x = x.to(torch.float32)
+        if self.num_groups > 1:
+>           x = x.reshape(*x.shape[:-1], self.num_groups, -1)
+E           RuntimeError: cannot reshape tensor of 0 elements into shape [0, 3, 3, -1] because the unspecified dimension size -1 can be any value and is ambiguous
+
+megatron/model/norms.py:128: RuntimeError
+____________________ test_empty_batch_or_sequence[3-shape1] ____________________
+
+shape = (2, 0, 12), groups = 3
+
+    @pytest.mark.parametrize("shape", [(0, 3, 12), (2, 0, 12)])
+    @pytest.mark.parametrize("groups", [1, 3])
+    def test_empty_batch_or_sequence(shape, groups):
+        norm = RMSNorm(12, num_groups=groups)
+        x = torch.empty(shape, requires_grad=True)
+>       y = norm(x)
+
+/checkout/logs/grouped_rmsnorm_testing/test_numerics.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1511: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1520: in _call_impl
+    return forward_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RMSNorm(), x = tensor([], size=(2, 0, 12), requires_grad=True)
+
+    def forward(self, x):
+        dtype = x.dtype
+        if self.p >= 0.0 and self.p <= 1.0:
+            partial_size = int(self.d * self.p)
+            x, _ = torch.split(x, [partial_size, self.d - partial_size], dim=-1)
+    
+        x = x.to(torch.float32)
+        if self.num_groups > 1:
+>           x = x.reshape(*x.shape[:-1], self.num_groups, -1)
+E           RuntimeError: cannot reshape tensor of 0 elements into shape [2, 0, 3, -1] because the unspecified dimension size -1 can be any value and is ambiguous
+
+megatron/model/norms.py:128: RuntimeError
+=============================== warnings summary ===============================
+unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0]
+  /tmp/tmp.9MylW8gZxC/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_grouped_rmsnorm.py::test_rmsnorm_matches_k2_horizon[1536-1-dtype0]
+  /tmp/tmp.9MylW8gZxC/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------------------- generated xml file: /results/pytest.xml --------------------
+=========================== short test summary info ============================
+FAILED tests/::test_empty_batch_or_sequence[3-shape0] - RuntimeError: cannot ...
+FAILED tests/::test_empty_batch_or_sequence[3-shape1] - RuntimeError: cannot ...
+============= 2 failed, 119 passed, 2 warnings in 72.48s (0:01:12) =============

@@ -1,0 +1,30 @@
+{
+  "sequential": {
+    "saved_groups": 4,
+    "matching_resume_max_logit_delta": 0,
+    "mismatch_error": "rmsnorm_num_groups value from checkpoint (4) is not equal to the currently set argument value (1).",
+    "llama": {
+      "delta_to_grouped": 0.17305020987987518,
+      "delta_to_ungrouped": 1.7881393432617188e-07
+    },
+    "mistral": {
+      "delta_to_grouped": 0.17305020987987518,
+      "delta_to_ungrouped": 1.7881393432617188e-07
+    },
+    "legacy_resume_max_logit_delta": 0
+  },
+  "pipeline": {
+    "saved_groups": 4,
+    "matching_resume_max_logit_delta": 0,
+    "mismatch_error": "rmsnorm_num_groups value from checkpoint (4) is not equal to the currently set argument value (1).",
+    "llama": {
+      "delta_to_grouped": 0.12573060393333435,
+      "delta_to_ungrouped": 2.086162567138672e-07
+    },
+    "mistral": {
+      "delta_to_grouped": 0.12573060393333435,
+      "delta_to_ungrouped": 2.086162567138672e-07
+    },
+    "legacy_resume_max_logit_delta": 0
+  }
+}

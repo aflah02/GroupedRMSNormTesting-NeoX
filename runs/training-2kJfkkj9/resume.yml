@@ -1,0 +1,64 @@
+attention_config:
+- - - flash
+  - all
+attention_dropout: 0.0
+bf16:
+  enabled: true
+checkpoint_activations: true
+checkpoint_num_layers: 1
+data_impl: mmap
+data_path: data/wiki
+data_types:
+  grad_accum_dtype: fp32
+dataset_impl: gpt2
+eval_iters: 0
+extra_save_iters:
+- 0
+- 2
+- 3
+fp32_allreduce: true
+global_num_gpus: 2
+gradient_accumulation_steps: 2
+gradient_clipping: 1.0
+hidden_dropout: 0.0
+hidden_size: 128
+iteration: 2
+load: checkpoints/full
+log_interval: 1
+lr_decay_iters: 3
+lr_decay_style: constant
+max_position_embeddings: 64
+merge_file: data/gpt2-merges.txt
+model_parallel_size: 2
+norm: rmsnorm
+num_attention_heads: 4
+num_gpus: 2
+num_kv_heads: 2
+num_layers: 2
+num_workers: 0
+optimizer:
+  params:
+    lr: 0.007
+  type: Adam
+partition_activations: false
+pipe_parallel_size: 1
+pos_emb: rotary
+precision: bfloat16
+qk_norm_separate: true
+rmsnorm_fusion: false
+rmsnorm_num_groups: 4
+rotary_pct: 1.0
+save: checkpoints/resumed
+seed: 1234
+seq_length: 64
+sequence_parallel: true
+split: 90,5,5
+tokenizer_type: GPT2BPETokenizer
+train_iters: 3
+train_micro_batch_size_per_gpu: 2
+use_qk_norm: true
+use_v_norm: true
+use_wandb: false
+vocab_file: data/gpt2-vocab.json
+warmup: 0.0
+weight_decay: 0.1

@@ -1,0 +1,21 @@
+{
+  "losses": [
+    10.86703,
+    10.82304,
+    10.33349
+  ],
+  "resumed_loss": 10.33349,
+  "max_resume_scale_delta": 0.0,
+  "max_updates": {
+    "layer_02-model_00-model_states.pt/input_layernorm.scale": 0.0234375,
+    "layer_02-model_00-model_states.pt/post_attention_layernorm.scale": 0.0234375,
+    "layer_02-model_01-model_states.pt/input_layernorm.scale": 0.0234375,
+    "layer_02-model_01-model_states.pt/post_attention_layernorm.scale": 0.0234375,
+    "layer_03-model_00-model_states.pt/input_layernorm.scale": 0.0234375,
+    "layer_03-model_00-model_states.pt/post_attention_layernorm.scale": 0.0234375,
+    "layer_03-model_01-model_states.pt/input_layernorm.scale": 0.0234375,
+    "layer_03-model_01-model_states.pt/post_attention_layernorm.scale": 0.0234375,
+    "layer_05-model_00-model_states.pt/norm.scale": 0.0234375,
+    "layer_05-model_01-model_states.pt/norm.scale": 0.0234375
+  }
+}
